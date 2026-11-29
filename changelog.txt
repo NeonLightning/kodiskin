@@ -89,3 +89,6 @@ Terminal 80 1.0.23
 
 Terminal 80 1.0.24
 - Separate the audio timer from the progress bar
+
+Terminal 80 1.0.25
+- Align the Music OSD progress bar with its timer

@@ -301,7 +301,7 @@
                         <height>60</height>
                         <control type="group">
                             <height>12</height>
-                            <centertop>53%</centertop>
+                            <centertop>62%</centertop>
                             <left>100</left>
                             <right>100</right>
                             <control type="slider">
