@@ -89,10 +89,14 @@ def publish_artwork():
 
 
 def write_repo_index():
-    body = ADDON.read_text(encoding="utf-8").replace("\r\n", "\n").strip()
-    if body.startswith("<?xml"):
-        body = body.split("?>", 1)[1].strip()
-    data = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n' + body + "\n</addons>\n").encode("utf-8")
+    bodies = []
+    for manifest in (ADDON, *sorted(ROOT.glob("script.*/addon.xml"))):
+        body = manifest.read_text(encoding="utf-8").replace("\r\n", "\n").strip()
+        if body.startswith("<?xml"):
+            body = body.split("?>", 1)[1].strip()
+        bodies.append(body)
+    header = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n'
+    data = (header + "\n".join(bodies) + "\n</addons>\n").encode("utf-8")
     ElementTree.fromstring(data)
     (ROOT / "addons.xml").write_bytes(data)
     (ROOT / "addons.xml.md5").write_bytes(hashlib.md5(data).hexdigest().encode("ascii"))
