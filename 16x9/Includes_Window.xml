@@ -155,7 +155,14 @@
                 </control>
                 <control type="image">
                 	<visible>!Integer.IsGreater(Container(9500).NumItems,0)</visible>
+                    <visible>!$EXP[Exp_TerminalLive]</visible>
                     <texture background="true" colordiffuse="TerminalBackgroundInk">$VAR[Image_Background]</texture>
+                </control>
+                <control type="group">
+                    <visible>!Integer.IsGreater(Container(9500).NumItems,0)</visible>
+                    <include content="Furniture_LiveTerminal">
+                        <param name="backdrop" value="false" />
+                    </include>
                 </control>
             </control>
             <control type="group" description="hub side">

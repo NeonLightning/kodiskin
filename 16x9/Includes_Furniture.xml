@@ -621,8 +621,96 @@
     </include>
 
     <!-- BACKGROUND -->
+    <!-- Match the slide distance to the shared 22-pixel terminal text row. -->
+    <include name="Furniture_LiveTerminalStream">
+        <definition>
+            <control type="textbox">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <font>Font-ListInfo-Small</font>
+                <textcolor>$PARAM[color]</textcolor>
+                <label>$INFO[Window(Home).Property(Terminal80.$PARAM[stream]$PARAM[lane])]</label>
+                <visible>String.IsEqual(Window(Home).Property(Terminal80.$PARAM[stream]Phase),$PARAM[lane])</visible>
+                <animation effect="slide" start="0,0" end="$PARAM[slide]" time="$PARAM[time]" reversible="false" condition="String.IsEqual(Window(Home).Property(Terminal80.$PARAM[stream]Phase),$PARAM[lane])">Conditional</animation>
+                <animation effect="fade" end="55" condition="!Window.IsVisible(Home)">Conditional</animation>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Furniture_LiveTerminal">
+        <param name="backdrop" default="true" />
+        <definition>
+            <control type="group">
+                <visible>$EXP[Exp_TerminalLive]</visible>
+                <control type="image">
+                    <width>100%</width>
+                    <height>100%</height>
+                    <texture colordiffuse="Background">common/white.png</texture>
+                </control>
+                    <include content="Furniture_LiveTerminalStream" condition="$PARAM[backdrop]">
+                    <param name="stream" value="LiveBackdrop" />
+                    <param name="lane" value="A" />
+                    <param name="left" value="3%" />
+                    <param name="top" value="-22" />
+                    <param name="width" value="94%" />
+                    <param name="height" value="1102" />
+                    <param name="color" value="TerminalLiveBackdrop" />
+                    <param name="slide" value="0,22" />
+                    <param name="time" value="733" />
+                </include>
+                <include content="Furniture_LiveTerminalStream" condition="$PARAM[backdrop]">
+                    <param name="stream" value="LiveBackdrop" />
+                    <param name="lane" value="B" />
+                    <param name="left" value="3%" />
+                    <param name="top" value="-22" />
+                    <param name="width" value="94%" />
+                    <param name="height" value="1102" />
+                    <param name="color" value="TerminalLiveBackdrop" />
+                    <param name="slide" value="0,22" />
+                    <param name="time" value="733" />
+                </include>
+                <include content="Furniture_LiveTerminalStream">
+                    <param name="stream" value="LiveLog" />
+                    <param name="lane" value="A" />
+                    <param name="left" value="5%" />
+                    <param name="top" value="16%" />
+                    <param name="width" value="60%" />
+                    <param name="height" value="62%" />
+                    <param name="color" value="TerminalLiveInk" />
+                    <param name="slide" value="0,-22" />
+                    <param name="time" value="105" />
+                </include>
+                <include content="Furniture_LiveTerminalStream">
+                    <param name="stream" value="LiveLog" />
+                    <param name="lane" value="B" />
+                    <param name="left" value="5%" />
+                    <param name="top" value="16%" />
+                    <param name="width" value="60%" />
+                    <param name="height" value="62%" />
+                    <param name="color" value="TerminalLiveInk" />
+                    <param name="slide" value="0,-22" />
+                    <param name="time" value="105" />
+                </include>
+                <control type="textbox">
+                    <left>69%</left>
+                    <top>17%</top>
+                    <width>26%</width>
+                    <height>60%</height>
+                    <font>Font-ListInfo-Small</font>
+                    <textcolor>TerminalLiveInk</textcolor>
+                    <label>$INFO[Window(Home).Property(Terminal80.LiveStatus)]</label>
+                    <animation effect="fade" end="55" condition="!Window.IsVisible(Home)">Conditional</animation>
+                </control>
+            </control>
+        </definition>
+    </include>
+
     <include name="Furniture_TerminalBackground">
+        <include>Furniture_LiveTerminal</include>
         <control type="image">
+            <visible>!$EXP[Exp_TerminalLive]</visible>
             <width>100%</width>
             <height>100%</height>
             <aspectratio>scale</aspectratio>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="skin.terminal80" name="Terminal 80" provider-name="Terminal 80 Project" version="1.0.16">
+<addon id="skin.terminal80" name="Terminal 80" provider-name="Terminal 80 Project" version="1.0.17">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="script.skinshortcuts" version="1.0.0" />
@@ -52,6 +52,20 @@
         <platform>all</platform>
         <website>https://neonlightning.github.io/kodibuild/</website>
         <source>https://github.com/NeonLightning/kodibuild</source>
+        <assets><icon>icon.png</icon></assets>
+    </extension>
+</addon>
+<addon id="service.terminal80.live" name="Terminal 80 Live Terminal" version="1.0.0" provider-name="Terminal 80 Project">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0" />
+    </requires>
+    <extension point="xbmc.service" library="service.py" />
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Generate fictional terminal output for Terminal 80.</summary>
+        <description lang="en_GB">Supplies a fast scrolling fictional console and status panel when Live Terminal is selected.</description>
+        <platform>all</platform>
+        <license>CC-BY-NC-SA-3.0</license>
+        <website>https://neonlightning.github.io/terminal80-live/</website>
         <assets><icon>icon.png</icon></assets>
     </extension>
 </addon>

@@ -90,7 +90,7 @@ def publish_artwork():
 
 def write_repo_index():
     bodies = []
-    for manifest in (ADDON, *sorted(ROOT.glob("script.*/addon.xml"))):
+    for manifest in (ADDON, *sorted(ROOT.glob("script.*/addon.xml")), *sorted(ROOT.glob("service.*/addon.xml"))):
         body = manifest.read_text(encoding="utf-8").replace("\r\n", "\n").strip()
         if body.startswith("<?xml"):
             body = body.split("?>", 1)[1].strip()

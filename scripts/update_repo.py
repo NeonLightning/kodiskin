@@ -15,7 +15,7 @@ def version_key(version):
         for part in re.findall(r"\d+|[^\d]+", version)
     )
 
-for folder in sorted((*ROOT.glob("skin.*"), *ROOT.glob("script.*"))):
+for folder in sorted((*ROOT.glob("skin.*"), *ROOT.glob("script.*"), *ROOT.glob("service.*"))):
     if not folder.is_dir():
         continue
 

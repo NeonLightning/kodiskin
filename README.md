@@ -6,6 +6,10 @@ Terminal 80 is a dark Kodi skin with VGA text, terminal backgrounds, and phospho
 
 ![Terminal 80 Settings dashboard in Phosphor Green, Amber, Ice Blue, and Violet](extras/screenshots/color-schemes.png)
 
+## Live Terminal background
+
+In **Skin Settings → Background**, check **Live Terminal** to override your selected static background. Kodi offers to install the companion service from the NeonLightning Repository the first time you select it. The service generates fast, fictional terminal action and a changing status panel. Uncheck the option to return to your selected background.
+
 ## Build an installable skin
 
 Run `python3 scripts/build_skin.py` to validate the XML and package the current `addon.xml` version as `skin.terminal80-<version>.zip`. The ZIP contains the current skin source and assets under a `skin.terminal80/` folder; previous ZIPs are excluded.

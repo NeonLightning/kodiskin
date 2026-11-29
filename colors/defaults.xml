@@ -2,6 +2,9 @@
     <color name="Background">ff020704</color>
     <color name="FanartFade">e6020805</color>
     <color name="TerminalBackgroundInk">ffa0ffbb</color>
+    <color name="TerminalLiveInk">50a0ffbb</color>
+    <color name="TerminalLiveBackdrop">18a0ffbb</color>
+    <color name="TerminalLivePrompt">90a0ffbb</color>
     <color name="HomeBarBG">f006100a</color>
     <color name="HomeBarFG">ff83ffad</color>
     <color name="HomeBarTile">a00b2414</color>
