@@ -658,7 +658,7 @@
                     <param name="height" value="1102" />
                     <param name="color" value="TerminalLiveBackdrop" />
                     <param name="slide" value="0,22" />
-                    <param name="time" value="733" />
+                    <param name="time" value="1050" />
                 </include>
                 <include content="Furniture_LiveTerminalStream" condition="$PARAM[backdrop]">
                     <param name="stream" value="LiveBackdrop" />
@@ -669,7 +669,7 @@
                     <param name="height" value="1102" />
                     <param name="color" value="TerminalLiveBackdrop" />
                     <param name="slide" value="0,22" />
-                    <param name="time" value="733" />
+                    <param name="time" value="1050" />
                 </include>
                 <include content="Furniture_LiveTerminalStream">
                     <param name="stream" value="LiveLog" />
@@ -680,7 +680,7 @@
                     <param name="height" value="62%" />
                     <param name="color" value="TerminalLiveInk" />
                     <param name="slide" value="0,-22" />
-                    <param name="time" value="105" />
+                    <param name="time" value="160" />
                 </include>
                 <include content="Furniture_LiveTerminalStream">
                     <param name="stream" value="LiveLog" />
@@ -691,7 +691,7 @@
                     <param name="height" value="62%" />
                     <param name="color" value="TerminalLiveInk" />
                     <param name="slide" value="0,-22" />
-                    <param name="time" value="105" />
+                    <param name="time" value="160" />
                 </include>
                 <control type="textbox">
                     <left>69%</left>

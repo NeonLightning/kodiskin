@@ -7,21 +7,24 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "skin.terminal80"
-ADDON = OUT / "addon.xml"
+REPO = ROOT.parent / "neonlightning.github.io" / "repo"
+OUT = REPO / "skin.terminal80" if REPO.is_dir() else ROOT / "dist" / "skin.terminal80"
+ADDON = ROOT / "addon.xml"
 CHANGELOG = ROOT / "changelog.txt"
 PACKAGE_DIRS = ("16x9", "colors", "extras", "fonts", "language", "media", "shortcuts")
 PACKAGE_FILES = ("LICENSE.txt", "README.md", "changelog.txt", "icon.png")
 def source_files():
     missing = [name for name in PACKAGE_FILES + PACKAGE_DIRS if not (ROOT / name).exists()]
     if not ADDON.exists():
-        missing.append("skin.terminal80/addon.xml")
+        missing.append("addon.xml")
     if missing:
         raise ValueError(f"Missing package paths: {', '.join(missing)}")
     files = [ROOT / name for name in PACKAGE_FILES] + [ADDON]
@@ -85,22 +88,12 @@ def publish_artwork():
     for source, destination in artwork:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
-        print(f"Published artwork: {destination.relative_to(ROOT)}")
+        print(f"Published artwork: {destination}")
 
 
 def write_repo_index():
-    bodies = []
-    for manifest in (ADDON, *sorted(ROOT.glob("script.*/addon.xml")), *sorted(ROOT.glob("service.*/addon.xml"))):
-        body = manifest.read_text(encoding="utf-8").replace("\r\n", "\n").strip()
-        if body.startswith("<?xml"):
-            body = body.split("?>", 1)[1].strip()
-        bodies.append(body)
-    header = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<addons>\n'
-    data = (header + "\n".join(bodies) + "\n</addons>\n").encode("utf-8")
-    ElementTree.fromstring(data)
-    (ROOT / "addons.xml").write_bytes(data)
-    (ROOT / "addons.xml.md5").write_bytes(hashlib.md5(data).hexdigest().encode("ascii"))
-    print("Wrote addons.xml and addons.xml.md5")
+    generator = ROOT / "scripts" / "update_repo.py"
+    subprocess.run([sys.executable, str(generator)], check=True)
 
 
 def main():
@@ -135,6 +128,7 @@ def main():
     try:
         publish_artwork()
         build(version, files)
+        shutil.copy2(ADDON, OUT / "addon.xml")
         write_repo_index()
     except Exception:
         if args.bump_patch:
