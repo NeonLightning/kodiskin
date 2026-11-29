@@ -1005,15 +1005,6 @@
                     <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
                     <label>$INFO[Player.FinishTime,$LOCALIZE[31071] ,]</label>
                 </control>
-                <control type="label">
-                    <width>330</width>
-                    <font>Font-Sublabel</font>
-                    <align>right</align>
-                    <aligny>top</aligny>
-                    <visible>!VideoPlayer.Content(livetv)</visible>
-                    <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
-                    <label>$INFO[Player.Time(hh:mm:ss),  •  ,]$INFO[Player.Duration(hh:mm:ss), / ,]</label>
-                </control>
             </control>
             <control type="grouplist">
                 <posx>245</posx>
@@ -1028,14 +1019,6 @@
                     <aligny>top</aligny>
                     <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
                     <label>[COLOR=$VAR[HighlightColor2]]$INFO[MusicPlayer.Artist][/COLOR]  </label>
-                </control>
-                <control type="label">
-                    <width>320</width>
-                    <font>Font-Sublabel</font>
-                    <align>left</align>
-                    <aligny>top</aligny>
-                    <textcolor>$VAR[Furniture_TopBar_SubLabel_Color]</textcolor>
-                    <label>$INFO[Player.Time(hh:mm:ss)]$INFO[Player.Duration(hh:mm:ss), / ,]</label>
                 </control>
             </control>
         </control>

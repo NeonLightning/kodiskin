@@ -1940,9 +1940,9 @@
                             <control type="label" description="Progress timer">
                                 <left>0</left>
                                 <right>0</right>
-                                <top>0</top>
-                                <height>24</height>
-                                <align>right</align>
+                                <top>11</top>
+                                <height>20</height>
+                                <align>center</align>
                                 <aligny>center</aligny>
                                 <textcolor>HomeSubLabel</textcolor>
                                 <font>Font-ListInfo-Small-Bold</font>
@@ -1951,7 +1951,7 @@
                             </control>
                             <control type="group">
                                 <height>12</height>
-                                <centertop>53%</centertop>
+                                <centertop>62%</centertop>
                                 <left>100</left>
                                 <right>100</right>
                                 <control type="progress" description="cache">
@@ -2179,6 +2179,24 @@
                     <texture colordiffuse="00ffffff">common/white.png</texture>
                     <include>Object_Background_Shadows</include>
                 </control>
+            </control>
+            <control type="image" description="Progress timer background">
+                <left>0</left>
+                <right>0</right>
+                <bottom>16</bottom>
+                <height>28</height>
+                <texture colordiffuse="PosterBorder">common/white.png</texture>
+            </control>
+            <control type="label" description="Progress timer">
+                <width>360</width>
+                <right>40</right>
+                <bottom>16</bottom>
+                <height>28</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <textcolor>Selected</textcolor>
+                <font>Font-ListInfo-Small-Bold</font>
+                <label>$INFO[Player.Time]  /  $INFO[Player.Duration]</label>
             </control>
             <control type="progress" description="cache">
                 <width>100%</width>

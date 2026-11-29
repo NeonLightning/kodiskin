@@ -74,3 +74,18 @@ Terminal 80 1.0.18
 
 Terminal 80 1.0.19
 - Align playback timer above the progress bar
+
+Terminal 80 1.0.20
+- Move video and audio playback timers to the seekbar
+
+Terminal 80 1.0.21
+- Add a background behind the video progress timer
+
+Terminal 80 1.0.22
+- Extend and lighten the video timer background
+
+Terminal 80 1.0.23
+- Match the video timer backing to the seekbar track
+
+Terminal 80 1.0.24
+- Separate the audio timer from the progress bar
