@@ -68,3 +68,6 @@ Terminal 80 1.0.16
 
 Terminal 80 1.0.17
 - Add an optional Live Terminal override with fast simulated console output.
+
+Terminal 80 1.0.18
+- Reduce Live Terminal refresh overhead
