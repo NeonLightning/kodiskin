@@ -71,3 +71,6 @@ Terminal 80 1.0.17
 
 Terminal 80 1.0.18
 - Reduce Live Terminal refresh overhead
+
+Terminal 80 1.0.19
+- Align playback timer above the progress bar

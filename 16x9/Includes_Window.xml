@@ -1937,22 +1937,16 @@
                             <right>0</right>
                             <bottom>10</bottom>
                             <height>60</height>
-                            <control type="label">
-                                <aligny>center</aligny>
+                            <control type="label" description="Progress timer">
                                 <left>0</left>
-                                <align>left</align>
-                                <textcolor>HomeSubLabel</textcolor>
-                                <font>Font-ListInfo-Small-Bold</font>
-                                <label>$INFO[Player.Time]</label>
-                                <animation effect="fade" start="100" end="75" condition="true">Conditional</animation>
-                            </control>
-                            <control type="label">
-                                <aligny>center</aligny>
                                 <right>0</right>
+                                <top>0</top>
+                                <height>24</height>
                                 <align>right</align>
+                                <aligny>center</aligny>
                                 <textcolor>HomeSubLabel</textcolor>
                                 <font>Font-ListInfo-Small-Bold</font>
-                                <label>$INFO[Player.Duration]</label>
+                                <label>$INFO[Player.Time]  /  $INFO[Player.Duration]</label>
                                 <animation effect="fade" start="100" end="75" condition="true">Conditional</animation>
                             </control>
                             <control type="group">
