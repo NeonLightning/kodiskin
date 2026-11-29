@@ -62,3 +62,6 @@ Terminal 80 1.0.14
 
 Terminal 80 1.0.15
 - Fixed screenshot gallery
+
+Terminal 80 1.0.16
+- Refresh the Terminal 80 screenshot gallery and show all four color schemes in one comparison.

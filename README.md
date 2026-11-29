@@ -2,7 +2,9 @@
 
 Terminal 80 is a dark Kodi skin with VGA text, terminal backgrounds, and phosphor-green, amber, ice-blue, and violet color palettes. Media Info 2 is the default video library view.
 
-![Terminal 80 Media Info 2 view with a sample movie library](extras/viewthumbs/57.jpg)
+![Terminal 80 Media Info 2 view with a fictional movie library](extras/screenshots/movies.jpg)
+
+![Terminal 80 Settings dashboard in Phosphor Green, Amber, Ice Blue, and Violet](extras/screenshots/color-schemes.png)
 
 ## Build an installable skin
 

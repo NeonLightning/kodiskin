@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addons>
-<addon id="skin.terminal80" name="Terminal 80" provider-name="Terminal 80 Project" version="1.0.15">
+<addon id="skin.terminal80" name="Terminal 80" provider-name="Terminal 80 Project" version="1.0.16">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="script.skinshortcuts" version="1.0.0" />
@@ -29,15 +29,15 @@
         <assets>
             <icon>icon.png</icon>
             <fanart>extras/backgrounds/terminal80_home.jpg</fanart>
-            <screenshot>extras/viewthumbs/57.jpg</screenshot>
+            <screenshot>extras/screenshots/movies.jpg</screenshot>
+            <screenshot>extras/screenshots/tv-shows.jpg</screenshot>
+            <screenshot>extras/screenshots/movie-details.jpg</screenshot>
+            <screenshot>extras/screenshots/umbrella-movies.jpg</screenshot>
+            <screenshot>extras/screenshots/umbrella-tv.jpg</screenshot>
             <screenshot>extras/screenshots/home.jpg</screenshot>
-            <screenshot>extras/screenshots/amber.jpg</screenshot>
-            <screenshot>extras/viewthumbs/500.jpg</screenshot>
-            <screenshot>extras/viewthumbs/553.jpg</screenshot>
-            <screenshot>extras/viewthumbs/535.jpg</screenshot>
-            <screenshot>extras/screenshots/view-picker.jpg</screenshot>
             <screenshot>extras/screenshots/spinner-picker.jpg</screenshot>
-            <screenshot>extras/screenshots/confirmation.jpg</screenshot>
+            <screenshot>extras/screenshots/loading-spinner.jpg</screenshot>
+            <screenshot>extras/screenshots/color-schemes.png</screenshot>
         </assets>
     </extension>
 </addon>
